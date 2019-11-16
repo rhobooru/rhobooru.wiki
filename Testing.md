@@ -1,4 +1,10 @@
 # Code Tests
+Rhobooru features thorough automated code testing. These tests can be run simply by calling `./vendor/bin/phpunit` from within the root of the site, per Laravel's documentation. The default configuration will be loaded from `phpunit.xml`.
+
+Within `phpunit.xml`, there are two settings that may be of particular interest:
+1. `phpunit.php.env.DB_CONNECTION` determines the database that will be used for testing. By default, this is set to an in-memory SQLite database for performance reasons. You can change this to any of the connections listed in `config\database.php:connections`.
+
+2. `phpunit.logging`. This block is commented out be default for performance reasons. If you want to see code coverage statistics, you can uncomment it, run the tests, then open `test_coverage\index.html` in your browser.
 
 # Performance Tests
 
@@ -21,3 +27,5 @@ These default row counts are based on rhobooru's intended worst-case production 
 Due to the excessive time taken to seed over a hundred million rows through Eloquent or even direct DB::insert()s, MySQL's `LOAD DATA INFILE` is the most viable solution. If you're not using MySQL, you will need to change the load portion of `database\seeds\SearchBenchmarkSeeder.php`, however that is the simpler part of the seeder.
 
 Factories also take too long and use too much RAM for practical usage in writing the CSVs. The seeder instead manually appends each value corresponding to the columns in the destination tables. If you make changes to the tables listed above, you'll need to make corresponding changes to the table's function in the seeder, if you want to use this seeder. 
+
+Once the data is loaded, you can test the search functionality through a front end, the API, or by calling the relevant code within `php artisan tinker`. However, some front-end methods my not work, since the seeded records don't really exist.
