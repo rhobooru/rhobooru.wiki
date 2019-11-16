@@ -4,7 +4,7 @@ Rhobooru features thorough automated code testing. These tests can be run simply
 Within `phpunit.xml`, there are two settings that may be of particular interest:
 1. `phpunit.php.env.DB_CONNECTION` determines the database that will be used for testing. By default, this is set to an in-memory SQLite database for performance reasons. You can change this to any of the connections listed in `config\database.php:connections`.
 
-2. `phpunit.logging`. This block is commented out be default for performance reasons. If you want to see code coverage statistics, you can uncomment it, run the tests, then open `test_coverage\index.html` in your browser.
+2. `phpunit.logging`. This block is commented out by default for performance reasons. If you want to see code coverage statistics, you can uncomment it, run the tests, then open `test_coverage\index.html` in your browser.
 
 # Performance Tests
 
